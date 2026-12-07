@@ -9,6 +9,12 @@ namespace TrainLocationLog.DLL.PostWebhook
     {
         public void Run(string num, string line)
         {
+            var day = DateTime.Now.Day;
+            if (day != lastDay)
+            {
+                nums.Clear();
+                lastDay = day;
+            }
             //Post("sandbox", "test: " + num + " : " + line);
             var data = line.Split(',');
             var company = data[1];
@@ -18,6 +24,7 @@ namespace TrainLocationLog.DLL.PostWebhook
         //csv= "dateTime,company,type,from,to,delay,other\n"
 
         List<string> nums = [];
+        int lastDay = -1;
 
         private void HF_OtherDetect(string num, string line)
         {
@@ -34,10 +41,21 @@ namespace TrainLocationLog.DLL.PostWebhook
                 if (num_num >= 6000)
                     flag = true;
             }
+
             if (flag)
             {
                 Post("HF", "detect: " + num + " : " + line);
-                XPost(num + " : " + line);
+
+                var data = line.Split(',');
+                var bs = data[6].Split('|')[1].Replace("bs=", "");
+                var eki = data[3] + "～" + data[4];
+                if (data[4] == "null")
+                    if (bs == "0")
+                        eki = data[3] + "[番線なしまたは付近]";
+                    else
+                        eki = data[3] + "[" + bs + "番線]";
+
+                XPost(data[0] + "\n" + num + " : " + eki);//2026/11/18 12:38:14,HF,回送等,敦賀,南今庄,0,key=EK/id=D102/bs=0/hk=1 //,key={key}/id={id}/hk={hk}|bs={bs}
             }
 
         }
