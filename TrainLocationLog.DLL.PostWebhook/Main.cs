@@ -47,7 +47,7 @@ namespace TrainLocationLog.DLL.PostWebhook
                 Post("HF", "detect: " + num + " : " + line);
 
                 var data = line.Split(',');
-                var bs = data[6].Split('|')[1].Replace("bs=", "");
+                var bs = data[6].Split('|')[1].Replace("bs=", "").Replace("\n", "");
                 var eki = data[3] + "～" + data[4];
                 if (data[4] == "null")
                     if (bs == "0")
