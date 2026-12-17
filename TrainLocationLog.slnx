@@ -4,6 +4,7 @@
     <Platform Name="x64" />
   </Configurations>
   <Project Path="TrainLocationLog.DLL.PostWebhook/TrainLocationLog.DLL.PostWebhook.csproj" Id="91770326-176f-4a80-9b92-8700dd68704a" />
+  <Project Path="TrainLocationLog.HistoryViewerDataGenerator/TrainLocationLog.HistoryViewerDataGenerator.csproj" Id="4f85e018-4b9c-490f-8616-7233c4fb7e6d" />
   <Project Path="TrainLocationLog/TrainLocationLog.csproj">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
