@@ -116,9 +116,6 @@ namespace TrainLocationLog.HistoryViewerDataGenerator
                         Arguments = "add .",
                         WorkingDirectory = dir,
                         UseShellExecute = false,
-                        RedirectStandardOutput = true,
-                        RedirectStandardError = true,
-                        CreateNoWindow = true
                     };
 
                     var psi2 = new ProcessStartInfo
@@ -127,9 +124,6 @@ namespace TrainLocationLog.HistoryViewerDataGenerator
                         Arguments = "commit -m\"[add] TLL " + DateTime.Now.ToString("yyyy/MM/dd") + " (Executed by TrainLocationLog.HistoryViewerDataGenerator)\"",
                         WorkingDirectory = dir,
                         UseShellExecute = false,
-                        RedirectStandardOutput = true,
-                        RedirectStandardError = true,
-                        CreateNoWindow = true
                     };
 
                     var psi3 = new ProcessStartInfo
@@ -138,25 +132,19 @@ namespace TrainLocationLog.HistoryViewerDataGenerator
                         Arguments = "push",
                         WorkingDirectory = dir,
                         UseShellExecute = false,
-                        RedirectStandardOutput = true,
-                        RedirectStandardError = true,
-                        CreateNoWindow = true
                     };
 
                     Console.WriteLine("\ngit add .");
                     using var process1 = Process.Start(psi1)!;
                     process1.WaitForExit();
-                    Console.WriteLine(process1.StandardOutput.ReadToEnd());
 
                     Console.WriteLine("\ngit " + "commit -m\"[add] TLL " + DateTime.Now.ToString("yyyy/MM/dd") + " (Executed by TrainLocationLog.HistoryViewerDataGenerator)\"");
                     using var process2 = Process.Start(psi2)!;
                     process2.WaitForExit();
-                    Console.WriteLine(process2.StandardOutput.ReadToEnd());
 
                     Console.WriteLine("\ngit push");
                     using var process3 = Process.Start(psi3)!;
                     process3.WaitForExit();
-                    Console.WriteLine(process3.StandardOutput.ReadToEnd());
                 }
             }
             else
