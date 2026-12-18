@@ -59,12 +59,14 @@ namespace TrainLocationLog.HistoryViewerDataGenerator
                                     trainNumDatas.Add(trainNumData);
                                 }
 
-                                trainNumData.DateDatas.Add(new Data.C_TrainNum.C_Date
+                                var dateData = trainNumData.DateDatas.Find(x => x.Date == date);
+                                if (dateData == null)
                                 {
-                                    Date = date,
-                                    SingleDatas = [.. singleDatas]
-                                });
+                                    dateData = new Data.C_TrainNum.C_Date { Date = date, SingleDatas = [] };
+                                    trainNumData.DateDatas.Add(dateData);
+                                }
 
+                                dateData.SingleDatas.AddRange(singleDatas);
                             }
                             GC.Collect();
                         }
